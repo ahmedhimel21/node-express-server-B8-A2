@@ -13,7 +13,7 @@ app.use(`${config.base_url}/auth`, authRoute);
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
-    message: "Welcome to the node express server!",
+    message: "Welcome to the Event Hive server!",
   });
 });
 
