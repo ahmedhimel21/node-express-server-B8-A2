@@ -1,6 +1,6 @@
 import express, { type Express, type Request, type Response } from "express";
 import config from "./config";
-import { demoRoute } from "./modules/demo/demo.route";
+import { userRoute } from "./modules/users/users.route";
 
 const app: Express = express();
 
@@ -8,7 +8,7 @@ const app: Express = express();
 app.use(express.json());
 
 //routes
-app.use(`${config.base_url}/demo`, demoRoute);
+app.use(`${config.base_url}/auth`, userRoute);
 
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
