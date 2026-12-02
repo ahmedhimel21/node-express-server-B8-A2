@@ -36,6 +36,21 @@ export const initDB = async () => {
     updated_at TIMESTAMP DEFAULT NOW()
   );
 `);
+    // booking table
+    await pool.query(`
+    CREATE TABLE IF NOT EXISTS bookings (
+      id SERIAL PRIMARY KEY,
+      event_id INT NOT NULL
+      REFERENCES events(id) ON DELETE CASCADE,
+      attendee_id INT NOT NULL
+      REFERENCES users(id),
+      tickets_booked INT NOT NULL,
+      total_price DECIMAL(10, 2) NOT NULL,
+      status VARCHAR(20) NOT NULL DEFAULT 'confirmed',
+      created_at TIMESTAMP DEFAULT NOW(),
+      updated_at TIMESTAMP DEFAULT NOW()
+    );
+    `);
     console.log("Database is connected successfully!");
   } catch (error) {
     console.log(error);
