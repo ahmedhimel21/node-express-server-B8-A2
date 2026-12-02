@@ -60,8 +60,36 @@ const getSingleEvent = async (req: Request, res: Response) => {
   }
 };
 
+const deleteEvent = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const result = await eventService.deleteEventFromDB(id as string);
+    if (result.rowCount === 0) {
+      sendResponse(res, {
+        statusCode: 404,
+        success: false,
+        message: "Event not found",
+      });
+    }
+    sendResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event deleted successfully",
+      data: null,
+    });
+  } catch (error: any) {
+    sendResponse(res, {
+      statusCode: 500,
+      success: false,
+      message: error?.message,
+      error: error,
+    });
+  }
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
   getSingleEvent,
+  deleteEvent,
 };
