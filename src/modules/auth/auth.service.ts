@@ -3,12 +3,15 @@ import type { IUser } from "./auth.interface";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { pool } from "../../db";
 import config from "../../config";
-import { validateUser } from "../../utils/validateUser";
+import {
+  validateUserLoginInfo,
+  validateUserSignupInfo,
+} from "../../utils/validateUser";
 import AppError from "../../utils/AppError";
 
 const signUpUserIntoDB = async (payload: IUser) => {
   const { name, email, password, role } = payload;
-  const errors = validateUser(name, email, password, role);
+  const errors = validateUserSignupInfo(name, email, password, role);
   if (errors.length) {
     throw new AppError(400, "Validation Error", errors);
   }
@@ -30,21 +33,21 @@ const loginUserIntoDB = async (payload: {
   password: string;
 }) => {
   const { email, password } = payload;
-
+  const errors = validateUserLoginInfo(email, password);
+  if (errors.length) {
+    throw new AppError(400, "Validation Error", errors);
+  }
   const user = await pool.query(
     `
     SELECT * FROM users WHERE email=$1    
         `,
     [email],
   );
-  if (user.rowCount === 0) {
-    throw new Error("Invalid credentials!!");
-  }
 
   const matchPassword = await bcrypt.compare(password, user.rows[0].password);
 
-  if (!matchPassword) {
-    throw new Error("Invalid credentials!!");
+  if (user.rowCount === 0 || !matchPassword) {
+    throw new AppError(401, "Invalid email or password");
   }
 
   const jwtPayload = {
