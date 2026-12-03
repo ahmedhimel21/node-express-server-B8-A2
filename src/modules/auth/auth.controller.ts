@@ -46,7 +46,7 @@ const loginUser = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal Server error",
       error: error,
     });
   }

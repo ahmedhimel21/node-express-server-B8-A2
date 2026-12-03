@@ -1,9 +1,24 @@
 import type { IEvent, IUpdateEvent } from "./event.interface";
 import { pool } from "../../db";
+import type { JwtPayload } from "jsonwebtoken";
+import { USER_ROLE } from "../../types";
+import AppError from "../../utils/AppError";
+import { validateEvent } from "../../utils/validateEvent";
 
-const createEventIntoDB = async (event: IEvent, organizer_id: string) => {
+const createEventIntoDB = async (
+  event: IEvent,
+  user: JwtPayload | undefined,
+) => {
+  const organizer_id = user!.id;
   const { title, description, category, date, location, total_seats, price } =
     event;
+  const errors = validateEvent(event);
+  if (errors.length) {
+    throw new AppError(400, "Validation Error", errors);
+  }
+  if (user!.role !== USER_ROLE.organizer) {
+    throw new AppError(403, "caller is not an organizer");
+  }
   const result = await pool.query(
     `
   INSERT INTO events (title,description,category,date,location,total_seats,available_seats,price,organizer_id) VALUES

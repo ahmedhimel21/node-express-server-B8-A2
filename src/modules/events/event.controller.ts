@@ -4,7 +4,7 @@ import sendResponse from "../../utils/responseHandler";
 
 const createEvent = async (req: Request, res: Response) => {
   try {
-    const result = await eventService.createEventIntoDB(req.body, req.user!.id);
+    const result = await eventService.createEventIntoDB(req.body, req.user);
     sendResponse(res, {
       statusCode: 201,
       success: true,
@@ -13,9 +13,9 @@ const createEvent = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     sendResponse(res, {
-      statusCode: 400,
+      statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }

@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import type { IUser } from "./auth.interface";
-import jwt, { type JwtPayload } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import { pool } from "../../db";
 import config from "../../config";
 import {

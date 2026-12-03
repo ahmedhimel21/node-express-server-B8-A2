@@ -1,4 +1,4 @@
-interface IError {
+export interface IError {
   field: string;
   message: string;
 }
