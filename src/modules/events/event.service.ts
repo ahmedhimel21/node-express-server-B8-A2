@@ -3,7 +3,7 @@ import { pool } from "../../db";
 import type { JwtPayload } from "jsonwebtoken";
 import { USER_ROLE } from "../../types";
 import AppError from "../../utils/AppError";
-import { validateEvent } from "../../utils/validateEvent";
+import { validateEvent, validateUpdateInfo } from "../../utils/validateEvent";
 
 const createEventIntoDB = async (
   event: IEvent,
@@ -73,9 +73,46 @@ const deleteEventFromDB = async (id: string) => {
   return result;
 };
 
-const updateEventIntoDB = async (payload: IUpdateEvent, id: string) => {
+const updateEventIntoDB = async (
+  payload: IUpdateEvent,
+  id: string,
+  organizer_id: string,
+) => {
   const { title, description, category, date, location, total_seats, price } =
     payload;
+  validateUpdateInfo(payload);
+  const event = await pool.query(
+    `
+        SELECT * FROM events
+        WHERE id=$1
+      `,
+    [id],
+  );
+  if (event.rowCount === 0) {
+    throw new AppError(404, "Event not found");
+  }
+  if (event.rows[0].organizer_id !== organizer_id) {
+    throw new AppError(403, "Not the owner");
+  }
+  const bookings = await pool.query(
+    `
+        SELECT * FROM bookings
+        WHERE event_id=$1 
+        AND status = 'confirmed'
+      `,
+    [id],
+  );
+  let bookedTicketCount = 0;
+  for (let booking of bookings.rows)
+    bookedTicketCount += booking.tickets_booked;
+  let available_seats;
+  if (total_seats !== undefined) {
+    if (total_seats < bookedTicketCount) {
+      throw new AppError(400, "total_seats below tickets sold");
+    }
+
+    available_seats = total_seats - bookedTicketCount;
+  }
   const result = await pool.query(
     `
     UPDATE events 
@@ -87,8 +124,9 @@ const updateEventIntoDB = async (payload: IUpdateEvent, id: string) => {
     location = COALESCE($5, location),
     total_seats = COALESCE($6, total_seats),
     price = COALESCE($7, price),
+    available_seats = COALESCE($8, available_seats),
     updated_at = NOW()
-    WHERE id=$8 RETURNING *
+    WHERE id=$9 RETURNING *
       `,
     [
       title ?? null,
@@ -98,6 +136,7 @@ const updateEventIntoDB = async (payload: IUpdateEvent, id: string) => {
       location ?? null,
       total_seats ?? null,
       price ?? null,
+      available_seats ?? null,
       id,
     ],
   );
