@@ -32,9 +32,9 @@ const getAllEvents = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     sendResponse(res, {
-      statusCode: 400,
+      statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }
@@ -52,9 +52,9 @@ const getSingleEvent = async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     sendResponse(res, {
-      statusCode: 400,
+      statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }

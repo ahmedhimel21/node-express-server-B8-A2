@@ -46,6 +46,9 @@ const getAllEventsFromDB = async () => {
 };
 
 const getSingleEventFromDB = async (id: string) => {
+  if (!/^[1-9]\d*$/.test(id)) {
+    throw new AppError(400, "Invalid id");
+  }
   const result = await pool.query(
     `
             SELECT * FROM events
@@ -53,6 +56,9 @@ const getSingleEventFromDB = async (id: string) => {
         `,
     [id],
   );
+  if (result.rowCount === 0) {
+    throw new AppError(404, "Event not found");
+  }
   return result;
 };
 
