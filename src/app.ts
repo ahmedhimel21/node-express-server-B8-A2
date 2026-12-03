@@ -3,6 +3,7 @@ import config from "./config";
 import { authRoute } from "./modules/auth/auth.route";
 import { eventRoute } from "./modules/events/event.route";
 import { bookingRoute } from "./modules/bookings/booking.route";
+import { errorHandler, notFoundHandler } from "./middleware/globalErrorHandler";
 
 const app: Express = express();
 
@@ -20,5 +21,8 @@ app.get("/", (req: Request, res: Response) => {
     message: "Welcome to the Event Hive server!",
   });
 });
+
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;

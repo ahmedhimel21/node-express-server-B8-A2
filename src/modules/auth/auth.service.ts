@@ -3,9 +3,15 @@ import type { IUser } from "./auth.interface";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { pool } from "../../db";
 import config from "../../config";
+import { validateUser } from "../../utils/validateUser";
+import AppError from "../../utils/AppError";
 
 const signUpUserIntoDB = async (payload: IUser) => {
   const { name, email, password, role } = payload;
+  const errors = validateUser(name, email, password, role);
+  if (errors.length) {
+    throw new AppError(400, "Validation Error", errors);
+  }
   const hashedPassword = await bcrypt.hash(password, 10);
   const res = await pool.query(
     `
@@ -52,49 +58,10 @@ const loginUserIntoDB = async (payload: {
     expiresIn: "1h",
   });
 
-  const refreshToken = jwt.sign(jwtPayload, config.refresh_secret, {
-    expiresIn: "10d",
-  });
-
-  return { accessToken, refreshToken, user: user.rows[0] };
-};
-
-const generateAccessToken = async (token: string) => {
-  if (!token) {
-    throw new Error("Unauthorized access!!");
-  }
-  const decode = jwt.verify(
-    token as string,
-    config.refresh_secret,
-  ) as JwtPayload;
-
-  const user = await pool.query(
-    `
-    SELECT * FROM users WHERE email=$1
-    `,
-    [decode.email],
-  );
-
-  if (user.rowCount === 0) {
-    throw new Error("User not found!!");
-  }
-
-  const jwtPayload = {
-    id: user.rows[0].id,
-    name: user.rows[0].name,
-    email: user.rows[0].email,
-    role: user.rows[0].role,
-  };
-
-  const accessToken = jwt.sign(jwtPayload, config.jwt_secret, {
-    expiresIn: "1h",
-  });
-
-  return { accessToken };
+  return { accessToken, user: user.rows[0] };
 };
 
 export const authService = {
   signUpUserIntoDB,
   loginUserIntoDB,
-  generateAccessToken,
 };
