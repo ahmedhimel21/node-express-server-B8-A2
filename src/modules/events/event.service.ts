@@ -62,7 +62,32 @@ const getSingleEventFromDB = async (id: string) => {
   return result;
 };
 
-const deleteEventFromDB = async (id: string) => {
+const deleteEventFromDB = async (id: string, organizer_id: string) => {
+  const event = await pool.query(
+    `
+      SELECT * FROM events
+      WHERE id=$1
+    `,
+    [id],
+  );
+  if (event.rowCount === 0) {
+    throw new AppError(404, "Event not found");
+  }
+  if (event.rows[0].organizer_id != organizer_id) {
+    throw new AppError(403, "Not the owner");
+  }
+  const bookings = await pool.query(
+    `
+      SELECT 1 FROM bookings 
+      WHERE event_id = $1 
+      AND status = 'confirmed' LIMIT 1`,
+    [id],
+  );
+  if (bookings.rowCount === 0)
+    throw new AppError(
+      400,
+      "Event has confirmed bookings and cannot be deleted",
+    );
   const result = await pool.query(
     `
             DELETE FROM events

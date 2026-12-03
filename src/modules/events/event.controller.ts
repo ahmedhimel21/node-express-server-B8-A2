@@ -63,7 +63,10 @@ const getSingleEvent = async (req: Request, res: Response) => {
 const deleteEvent = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const result = await eventService.deleteEventFromDB(id as string);
+    const result = await eventService.deleteEventFromDB(
+      id as string,
+      req.user!.id,
+    );
     if (result.rowCount === 0) {
       sendResponse(res, {
         statusCode: 404,
@@ -112,7 +115,7 @@ const updateEvent = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }
