@@ -18,7 +18,7 @@ const bookEventTickets = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }
@@ -38,7 +38,7 @@ const getUserBookings = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }
@@ -63,7 +63,7 @@ const cancelBooking = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }

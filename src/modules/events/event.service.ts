@@ -83,7 +83,7 @@ const deleteEventFromDB = async (id: string, organizer_id: string) => {
       AND status = 'confirmed' LIMIT 1`,
     [id],
   );
-  if (bookings.rowCount === 0)
+  if (bookings.rowCount)
     throw new AppError(
       400,
       "Event has confirmed bookings and cannot be deleted",

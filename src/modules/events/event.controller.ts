@@ -67,13 +67,6 @@ const deleteEvent = async (req: Request, res: Response) => {
       id as string,
       req.user!.id,
     );
-    if (result.rowCount === 0) {
-      sendResponse(res, {
-        statusCode: 404,
-        success: false,
-        message: "Event not found",
-      });
-    }
     sendResponse(res, {
       statusCode: 200,
       success: true,
@@ -84,7 +77,7 @@ const deleteEvent = async (req: Request, res: Response) => {
     sendResponse(res, {
       statusCode: 500,
       success: false,
-      message: error?.message,
+      message: error?.message || "Internal server error",
       error: error,
     });
   }

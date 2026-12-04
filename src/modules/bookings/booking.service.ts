@@ -1,5 +1,6 @@
 import { pool } from "../../db";
 import AppError from "../../utils/AppError";
+import { validateBooking } from "../../utils/validateBooking";
 import type { IBookingTickets } from "./booking.interface";
 
 const bookEventTicketsIntoDB = async (
@@ -7,6 +8,10 @@ const bookEventTicketsIntoDB = async (
   attendeeId: number,
 ) => {
   const { event_id, tickets_booked } = payload;
+  const errors = validateBooking(payload);
+  if (errors.length) {
+    throw new AppError(400, "Validation error");
+  }
   const eventInfo = await pool.query(
     `
         SELECT id, organizer_id, date, available_seats, price
@@ -136,6 +141,9 @@ const cancelBookingIntoDB = async (bookingId: number, attendeeId: number) => {
   if (new Date(event.date).getTime() <= Date.now()) {
     throw new AppError(400, "Cannot cancel booking after event has started");
   }
+
+  if (new Date(event.date).getTime() <= Date.now())
+    throw new AppError(400, "Cannot cancel booking after event has started");
 
   const result = await pool.query(
     `

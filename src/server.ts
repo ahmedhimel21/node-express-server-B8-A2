@@ -5,5 +5,5 @@ import { initDB } from "./db";
 initDB();
 
 app.listen(config.port, () => {
-  console.log(`Node Express server listening on port ${config.port}`);
+  console.log(`EventHive server listening on port ${config.port}`);
 });

@@ -33,12 +33,12 @@ const auth = (...roles: Role[]) => {
         });
       }
 
-      // if (roles.length && !roles.includes(user.rows[0].role)) {
-      //   return res.status(401).json({
-      //     success: false,
-      //     message: "Unauthorized access!!",
-      //   });
-      // }
+      if (roles.length && !roles.includes(user.rows[0].role)) {
+        return res.status(401).json({
+          success: false,
+          message: "Unauthorized access!!",
+        });
+      }
 
       req.user = decode;
       next();
