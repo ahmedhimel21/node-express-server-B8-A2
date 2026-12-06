@@ -566,7 +566,7 @@ It includes requests for:
 - Retrieving user bookings
 - Cancelling bookings
 
-Import the `Events-hive.postman_collection.json` collection into
+Import the `./Events-hive.postman_collection.json` collection into
 Postman. Configure the collection environment variables for your local
 and production API base URLs, and provide organizer and attendee JWT
 tokens for protected requests.
