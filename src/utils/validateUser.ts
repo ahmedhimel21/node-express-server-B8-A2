@@ -24,13 +24,6 @@ export const validateUserSignupInfo = (
   //?validating password
   if (typeof password !== "string" || password.length < 1)
     errors.push({ field: "password", message: "Password is required" });
-
-  //? validating role
-  if (role !== "attendee" && role !== "organizer")
-    errors.push({
-      field: "role",
-      message: "Role must be attendee or organizer",
-    });
   return errors;
 };
 
