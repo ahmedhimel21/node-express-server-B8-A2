@@ -1,0 +1,357 @@
+{
+  "info": {
+    "_postman_id": "deec9279-95f5-41df-a5ba-4fb5478e7bb6",
+    "name": "Events-hive",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34976651"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Harry Potter\",\n    \"email\": \"harry@gmail.com\",\n    \"password\": \"harry@1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{events-hive-local}}/auth/signup",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"harry@gmail.com\",\n    \"password\": \"harry@1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{events-hive-local}}/auth/login",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Enevts",
+      "item": [
+        {
+          "name": "Create event",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{organizer-token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"TypeScript Advanced Architecture\",\n    \"description\": \"Deep dive into enterprise TS patterns and modular design.\",\n    \"category\": \"tech\",\n    \"date\": \"2026-12-10T10:00:00.000Z\",\n    \"location\": \"Dhaka Tech Hub\",\n    \"total_seats\": 50,\n    \"price\": 1500.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{events-hive-local}}/events",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{events-hive-prod}}/events",
+              "host": [
+                "{{events-hive-prod}}"
+              ],
+              "path": [
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get single event",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{events-hive-local}}/events/10",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "events",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{organizer-token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{events-hive-local}}/events/12",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "events",
+                "12"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update event",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{organizer-token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"total_seats\": 60\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{events-hive-local}}/events/10",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "events",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Book event tickets",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{attendee-token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"event_id\": 12,\n    \"tickets_booked\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{events-hive-local}}/bookings",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "bookings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Users Bookings",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{attendee-token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{events-hive-local}}/bookings",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "bookings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{attendee-token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{events-hive-local}}/bookings/9/cancel",
+              "host": [
+                "{{events-hive-local}}"
+              ],
+              "path": [
+                "bookings",
+                "9",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0j2y",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1e1u",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0epe",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_02p5",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_048g",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_19dj",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0zoy",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_18b0",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1dk4",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1azq",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_15il",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0jl7",
+      "secret": true
+    }
+  ]
+}
