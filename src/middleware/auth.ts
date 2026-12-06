@@ -18,12 +18,11 @@ const auth = (...roles: Role[]) => {
         token as string,
         config.jwt_secret,
       ) as JwtPayload;
-
       const user = await pool.query(
         `
-    SELECT * FROM users WHERE email=$1
+    SELECT * FROM users WHERE id=$1
     `,
-        [decode.email],
+        [decode.id],
       );
 
       if (user.rowCount === 0) {
@@ -36,7 +35,7 @@ const auth = (...roles: Role[]) => {
       if (roles.length && !roles.includes(user.rows[0].role)) {
         return res.status(401).json({
           success: false,
-          message: "Unauthorized access!!",
+          message: `Caller is not an ${roles}`,
         });
       }
 

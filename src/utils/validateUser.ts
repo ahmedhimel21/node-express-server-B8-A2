@@ -10,7 +10,6 @@ export const validateUserSignupInfo = (
   name: unknown,
   email: unknown,
   password: unknown,
-  role: unknown,
 ) => {
   const errors: IError[] = [];
   //? validating name

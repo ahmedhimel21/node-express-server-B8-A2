@@ -16,10 +16,6 @@ export const validateEvent = (body: any, isUpdate = false) => {
 
   for (const key of keys) {
     const value = body[key];
-
-    // Skip fields that are not provided during an update
-    if (isUpdate && value === undefined) continue;
-
     if (
       ["title", "description", "category", "location"].includes(key) &&
       (typeof value !== "string" || !value.trim())

@@ -11,9 +11,9 @@ import AppError from "../../utils/AppError";
 
 const signUpUserIntoDB = async (payload: IUser) => {
   const { name, email, password, role } = payload;
-  const errors = validateUserSignupInfo(name, email, password, role);
+  const errors = validateUserSignupInfo(name, email, password);
   if (errors.length) {
-    throw new AppError(400, "Validation Error", errors);
+    throw new AppError(400, "Validation failure", errors);
   }
   const hashedPassword = await bcrypt.hash(password, 10);
   const res = await pool.query(
@@ -35,7 +35,7 @@ const loginUserIntoDB = async (payload: {
   const { email, password } = payload;
   const errors = validateUserLoginInfo(email, password);
   if (errors.length) {
-    throw new AppError(400, "Validation Error", errors);
+    throw new AppError(400, "Validation failure", errors);
   }
   const user = await pool.query(
     `

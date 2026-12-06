@@ -14,7 +14,7 @@ const createEventIntoDB = async (
     event;
   const errors = validateEvent(event);
   if (errors.length) {
-    throw new AppError(400, "Validation Error", errors);
+    throw new AppError(400, "Validation failure", errors);
   }
   if (user!.role !== USER_ROLE.organizer) {
     throw new AppError(403, "caller is not an organizer");
